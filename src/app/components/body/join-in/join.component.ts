@@ -1,13 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, viewChild } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-import { ComponentAppStore } from '../../../store/component/component.store';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+
 import { Block } from '../../../core/model/component-dto';
-import { JOIN_CATEGORY_DICTIONARY } from '../../../core/dictionary/join-category.dictionary';
 
 @Component({
   selector: 'join',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './join.component.html',
   styleUrl: './join.component.scss',
@@ -15,39 +13,55 @@ import { JOIN_CATEGORY_DICTIONARY } from '../../../core/dictionary/join-category
 export class JoinInComponent {
   readonly blocks = input.required<Block[]>();
 
-  private getBlocksByCategory(category: string): Block[] {
-    if (!(category in JOIN_CATEGORY_DICTIONARY)) {
-      return [];
-    }
-    return this.blocks().filter(
-      block => block.properties['category'] === category
-    );
-  }
-
-  readonly titleBlock = computed(() => {
-    const blocks = this.getBlocksByCategory('title');
-    return blocks[0] ?? null;
-  });
-
-  readonly jobCategories = computed(() => {
-    const categories = this.getBlocksByCategory('job-category');
-    return categories;
-  });
-
   readonly buttonText = computed(() => {
     const block = this.blocks().find(block => block.htmlTag === 'a');
     return block?.content ?? '';
   });
 
-  constructor() {
-    effect(() => {
-      for (const block of this.blocks()) {
-        const category = block.properties['category'] as string ?? '';
-        if (category && !(category in JOIN_CATEGORY_DICTIONARY) && block.htmlTag !== 'a') {
+  readonly layoutFlow = computed(() => this.buildLayoutFlow(this.blocks()));
 
-        }
+  buildLayoutFlow(blocks: Block[]): Array<{ type: 'text'; block: Block } | { type: 'grid'; cards: { id: string; category: string; job: string; details: Block[] }[] }> {
+    const flowArray: Array<
+      { type: 'text'; block: Block } |
+      { type: 'grid'; cards: { id: string; category: string; job: string; details: Block[] }[] }
+    > = [];
+
+    let cardStructure: { id: string; category: string; job: string; details: Block[] }[] = [];
+
+    for (const block of blocks) {
+      const isButton = block.htmlTag === 'a';
+      const isJobCategory = block.children.some(child => child.children.length > 0); // cuando una card tiene 3 niveles es un job category
+
+      if (isButton) {
+        continue;
       }
-    });
-  }
-}
 
+      if (isJobCategory) {
+        for (const job of block.children) {
+          cardStructure.push({
+            id: job.id,
+            category: block.content ?? '',
+            job: job.content ?? '',
+            details: job.children,
+          });
+        }
+        continue;
+      }
+
+      // Para cuando tras acumular cards encontremos otra cosa
+      if (cardStructure.length > 0) {
+        flowArray.push({ type: 'grid', cards: [...cardStructure] });
+        cardStructure = [];
+      }
+
+      flowArray.push({ type: 'text', block });
+    }
+
+    if (cardStructure.length > 0) {
+      flowArray.push({ type: 'grid', cards: [...cardStructure] });
+    }
+
+    return flowArray;
+  }
+
+}

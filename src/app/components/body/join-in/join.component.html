@@ -1,28 +1,36 @@
 <section class="join" aria-labelledby="join-title">
+    @for (item of layoutFlow(); track $index) {
 
-    @if (titleBlock(); as title) {
-        <h2 id="join-title">{{ title.content }}</h2>
-        @for (child of title.children; track child.id) {
-            <p class="join-intro">{{ child.content }}</p>
-        }
-    }
-
-    <div class="join-grid">
-        @for (category of jobCategories(); track category.id) {
-            @for (job of category.children; track job.id) {
-                <article class="join-card">
-                    <p class="join-area">{{ category.content }}</p>
-                    <h3>{{ job.content }}</h3>
-                    @for (detail of job.children; track detail.id) {
-                        <p>{{ detail.content }}</p>
+        @if (item.type === 'text') {
+            @switch (item.block.htmlTag) {
+                @case ('h2') {
+                    <h2 id="join-title">{{ item.block.content }}</h2>
+                    @for (child of item.block.children; track child.id) {
+                        <p class="join-intro">{{ child.content }}</p>
                     }
-                    <button type="button" class="btn-blue"
-                            [attr.aria-label]="buttonText() + ' ' + job.content">
-                        {{ buttonText() }}
-                    </button>
-                </article>
+                }
+                @case ('p') { <p>{{ item.block.content }}</p> }
+                @case ('h3') { <h3>{{ item.block.content }}</h3> }
+                @case ('h4') { <h4>{{ item.block.content }}</h4> }
             }
         }
-    </div>
 
+        @if (item.type === 'grid') {
+            <div class="join-grid">
+                @for (card of item.cards; track card.id) {
+                    <article class="join-card">
+                        <p class="join-area">{{ card.category }}</p>
+                        <h3>{{ card.job }}</h3>
+                        @for (detail of card.details; track detail.id) {
+                          <p>{{ detail.content }}</p>
+                        }
+                        <button type="button" class="btn-blue" [attr.aria-label]="buttonText() + ' ' + card.job">
+                          {{ buttonText() }}
+                        </button>
+                    </article>
+                }
+            </div>
+        }
+
+    }
 </section>
