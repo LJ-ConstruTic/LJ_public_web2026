@@ -28,6 +28,7 @@ export class AboutDetailComponent {
 
   private readonly historyPageSections = this.componentStore.getSectionsBySlug('page-history');
   private readonly teamPageSections = this.componentStore.getSectionsBySlug('page-team');
+  private readonly joinPageSections = this.componentStore.getSectionsBySlug('page-join');
 
   constructor() {
     effect(() => {
@@ -37,9 +38,16 @@ export class AboutDetailComponent {
       untracked(() => {
         this.componentStore.loadPageBySlug({ slug: 'page-history', lang });
         this.componentStore.loadPageBySlug({ slug: 'page-team', lang });
+        this.componentStore.loadPageBySlug({ slug: 'page-join', lang });
       });
     });
   }
+
+  readonly joinBlocks = computed(() => {
+    const sections = this.joinPageSections();
+    if (sections.length === 0) return [];
+    return orderBlocksRecursively(sections[0].blocks);
+  });
 
   readonly historyBlocks = computed(() => {
     const sections = this.historyPageSections();

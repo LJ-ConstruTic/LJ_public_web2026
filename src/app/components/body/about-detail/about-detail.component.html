@@ -21,7 +21,9 @@
         <team [header]="teamHeader()" [members]="teamMembers()" />
     }
 
-    <join />
+    @if (joinBlocks().length > 0) {
+        <join [blocks]="joinBlocks()" />
+    }
 
     <section class="back-section">
         <button class="btn-back" (click)="goBack()"><i class="pi pi-arrow-left"></i> {{ returnButtonText() }}</button>

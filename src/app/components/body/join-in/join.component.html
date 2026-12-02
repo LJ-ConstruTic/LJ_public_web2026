@@ -1,55 +1,28 @@
-<section class="join" lang="pt" aria-labelledby="join-title">
-  <h2 id="join-title">Trabalhe Connosco</h2>
-  <p class="join-intro">Explore oportunidades nas áreas de construção e informática. As vagas abaixo são exemplos.</p>
+<section class="join" aria-labelledby="join-title">
 
-  <div class="join-grid">
-    @for (vacancy of vacancies; track vacancy.id) {
-      <article class="join-card">
-        <p class="join-area">{{ vacancy.area }}</p>
-        <h3>{{ vacancy.title }}</h3>
-        <p>{{ vacancy.description }}</p>
-        <button type="button" class="btn-blue" (click)="selectVacancy(vacancy.id)"
-                [attr.aria-label]="'Candidatar-me a ' + vacancy.title">Candidatar-me</button>
-      </article>
+    @if (titleBlock(); as title) {
+        <h2 id="join-title">{{ title.content }}</h2>
+        @for (child of title.children; track child.id) {
+            <p class="join-intro">{{ child.content }}</p>
+        }
     }
-  </div>
 
-  <form class="join-form" [formGroup]="form" (ngSubmit)="prepareApplication()" ngNativeValidate
-        aria-labelledby="application-title">
-    <h3 id="application-title">Formulário de candidatura</h3>
-    <p>Ao continuar, será aberto um rascunho no seu programa de email. Anexe o CV antes de o enviar.</p>
-
-    <div class="join-fields">
-      <label class="join-wide">Vaga
-        <select formControlName="vacancy" required>
-          <option value="" disabled>Selecione uma vaga</option>
-          @for (vacancy of vacancies; track vacancy.id) {
-            <option [value]="vacancy.id">{{ vacancy.title }}</option>
-          }
-        </select>
-      </label>
-      <label>Nome completo
-        <input #applicantName formControlName="name" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
-      </label>
-      <label>Email
-        <input type="email" formControlName="email" autocomplete="email" maxlength="150" required>
-      </label>
-      <label>Telefone (opcional)
-        <input type="tel" formControlName="phone" autocomplete="tel" maxlength="35">
-      </label>
-      <label class="join-wide">Apresentação
-        <textarea formControlName="message" rows="4" maxlength="500" required></textarea>
-      </label>
+    <div class="join-grid">
+        @for (category of jobCategories(); track category.id) {
+            @for (job of category.children; track job.id) {
+                <article class="join-card">
+                    <p class="join-area">{{ category.content }}</p>
+                    <h3>{{ job.content }}</h3>
+                    @for (detail of job.children; track detail.id) {
+                        <p>{{ detail.content }}</p>
+                    }
+                    <button type="button" class="btn-blue"
+                            [attr.aria-label]="buttonText() + ' ' + job.content">
+                        {{ buttonText() }}
+                    </button>
+                </article>
+            }
+        }
     </div>
 
-    @if (form.controls.message.touched && form.controls.message.hasError('pattern')) {
-      <p role="alert">Escreva uma breve apresentação para continuar.</p>
-    }
-
-    @if (!recruitmentEmail()) {
-      <p role="status">O endereço de candidatura está indisponível neste momento.</p>
-    }
-    <p>Consulte a <a routerLink="/privacy">Política de Privacidade</a> antes de enviar a candidatura.</p>
-    <button type="submit" class="btn-blue" [disabled]="!recruitmentEmail()">Preparar candidatura por email</button>
-  </form>
 </section>
