@@ -30,7 +30,7 @@ export class JoinInComponent {
 
     for (const block of blocks) {
       const isButton = block.htmlTag === 'a';
-      const isJobCategory = block.children.some(child => child.children.length > 0); // cuando una card tiene 3 niveles es un job category
+      const isJobCategory = block.children.length > 0; // cuando una card tiene 3 niveles es un job category
 
       if (isButton) {
         continue;
