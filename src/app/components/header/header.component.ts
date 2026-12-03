@@ -42,7 +42,7 @@ export class HeaderComponent {
         if (sections.length === 0) return null;
 
         const blocks = sections[0].blocks;
-        const logo = blocks.find(block => block.type === 'image');
+        const logo = '/img/logo_v3.svg'; //blocks.find(block => block.type === 'image');
         return logo ?? null;
     });
 

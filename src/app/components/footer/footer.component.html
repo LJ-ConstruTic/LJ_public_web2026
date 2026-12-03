@@ -3,10 +3,11 @@
 
     <div class="footer-brand">
       @if (logoSection(); as logo) {
-        @if (logo.logoUrl) {
-          <img class="footer-logo" [src]="logo.logoUrl" alt="LJConstruTic" />
-        }
-        <p class="footer-company">{{ logo.companyName }}</p>
+      @if (logo.logoUrl) {
+      <!-- <img class="footer-logo" [src]="logo.logoUrl" alt="LJConstruTic" /> -->
+      <img class="footer-logo" [src]="'/img/logo_v3.svg'" alt="LJConstruTic" />
+      }
+      <p class="footer-company">{{ logo.companyName }}</p>
       }
     </div>
 
@@ -22,22 +23,22 @@
 
     <div class="footer-contact">
       @for (item of contactItems(); track item.sourceKey) {
-        @if (item.content.includes('@')) {
-        <a class="footer-contact-item" [href]="'mailto:' + item.content">
-          <i class="pi pi-envelope"></i>
-          <span>{{ item.content }}</span>
-        </a>
-        } @else if (item.content.startsWith('+')) {
-          <a class="footer-contact-item" [href]="'tel:' + item.content">
-            <i class="pi pi-phone"></i>
-            <span>{{ item.content }}</span>
-          </a>
-        } @else {
-          <span class="footer-contact-item">
-            <i class="pi pi-map-marker"></i>
-            <span>{{ item.content }}</span>
-          </span>
-        }
+      @if (item.content.includes('@')) {
+      <a class="footer-contact-item" [href]="'mailto:' + item.content">
+        <i class="pi pi-envelope"></i>
+        <span>{{ item.content }}</span>
+      </a>
+      } @else if (item.content.startsWith('+')) {
+      <a class="footer-contact-item" [href]="'tel:' + item.content">
+        <i class="pi pi-phone"></i>
+        <span>{{ item.content }}</span>
+      </a>
+      } @else {
+      <span class="footer-contact-item">
+        <i class="pi pi-map-marker"></i>
+        <span>{{ item.content }}</span>
+      </span>
+      }
       }
     </div>
 
@@ -46,10 +47,10 @@
 
   <div class="footer-legal">
     @for (link of legalLinks(); track link.url) {
-      <a (click)="navigateToLegalPage(link)">{{ link.label }}</a>
+    <a (click)="navigateToLegalPage(link)">{{ link.label }}</a>
     }
-    <button type="button" class="footer-cookie-preferences" lang="pt"
-            (click)="cookiePreferences.open()">Preferências de cookies</button>
+    <button type="button" class="footer-cookie-preferences" lang="pt" (click)="cookiePreferences.open()">Preferências de
+      cookies</button>
   </div>
   <p class="footer-copyright">{{ copyrightText() }} {{ currentYear }}</p>
 </div>
