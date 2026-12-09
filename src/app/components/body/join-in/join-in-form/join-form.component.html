@@ -1,0 +1,32 @@
+<form [formGroup]="applicationForm" (ngSubmit)="submitByEmail()">
+    <h3>{{ formTitle() }}</h3>
+    <p class="form-description">{{ formDescription() }}</p>
+
+    @for (field of formFields(); track field.key) {
+        <label class="form-field"
+               [class.form-field--wide]="field.inputType === 'textarea' || field.inputType === 'select'">
+            <span>{{ field.label }}</span>
+
+            @switch (field.inputType) {
+                @case ('select') {
+                    <select [formControlName]="field.key">
+                        <option value="" disabled>{{ field.label }}</option>
+                        @for (job of jobNames(); track job) {
+                            <option [value]="job">{{ job }}</option>
+                        }
+                    </select>
+                }
+                @case ('textarea') {
+                    <textarea [formControlName]="field.key" rows="4"></textarea>
+                }
+                @default {
+                    <input [type]="field.inputType" [formControlName]="field.key" />
+                }
+            }
+        </label>
+    }
+
+    <button type="submit" class="btn-blue">
+        {{ submitButtonText() }}
+    </button>
+</form>

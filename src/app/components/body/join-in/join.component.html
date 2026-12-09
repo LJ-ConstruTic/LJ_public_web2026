@@ -24,8 +24,8 @@
                         @for (detail of card.details; track detail.id) {
                           <p>{{ detail.content }}</p>
                         }
-                        <button type="button" class="btn-blue" [attr.aria-label]="buttonText() + ' ' + card.job">
-                          {{ buttonText() }}
+                        <button type="button" class="btn-blue" [attr.aria-label]="buttonText() + ' ' + card.job" (click)="openApplicationForm(card.job)">
+                            {{ buttonText() }}
                         </button>
                     </article>
                 }
@@ -34,3 +34,18 @@
 
     }
 </section>
+
+<p-dialog
+    [visible]="showFormDialog()"
+    (visibleChange)="closeApplicationForm()"
+    [modal]="true"
+    [closable]="true"
+    [dismissableMask]="true"
+    [style]="{ width: 'min(90vw, 600px)' }">
+
+    <join-form
+        [jobNames]="allJobNames()"
+        [preselectedJob]="selectedJob()"
+        [formBlocks]="formBlocks()"
+        (closeForm)="closeApplicationForm()" />
+</p-dialog>

@@ -11,3 +11,11 @@ export interface JoinVacancy {
     title: string;
     description: string;
 }
+
+export interface FormFieldDefinition {
+    key: string;
+    label: string;
+    inputType: string;
+    required: boolean;
+    order: number;
+}
