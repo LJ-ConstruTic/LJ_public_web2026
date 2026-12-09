@@ -56,12 +56,33 @@
                 }
             </div>
 
+            @if (captchaEnabled) {
+                <div class="contact-captcha">
+                    <app-turnstile
+                        [siteKey]="turnstileSiteKey"
+                        (tokenChange)="onCaptchaTokenChange($event)">
+                    </app-turnstile>
+                    @if (hasError('captchaToken')) {
+                        <small class="error-msg" role="alert">
+                            Completa la verificación de seguridad antes de enviar.
+                        </small>
+                    }
+                </div>
+            }
+
             <p lang="pt">Consulte a <a routerLink="/privacy">Política de Privacidade</a> antes de enviar os seus dados.</p>
+
+            @if (errorMessage()) {
+                <p class="error-msg contact-submit-error" role="alert" aria-live="assertive">
+                    {{ errorMessage() }}
+                </p>
+            }
 
             @if (sent()) {
                 <p class="success-msg">Mensaje enviado con éxito!</p>
             } @else {
-                <button class="btn-blue" (click)="onSubmit()" [disabled]="sending()">
+                <button type="button" class="btn-blue" (click)="onSubmit()"
+                    [disabled]="sending()" [attr.aria-busy]="sending()">
                     {{ sending() ? '...' : label.btnSend }}
                 </button>
             }

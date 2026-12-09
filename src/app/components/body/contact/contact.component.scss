@@ -87,3 +87,13 @@
   color: var(--error);
   font-size: 0.8rem;
 }
+
+.contact-captcha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.contact-submit-error {
+  margin: 0;
+}
