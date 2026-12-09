@@ -58,9 +58,18 @@ export class JoinInFormComponent {
                 for (const field of fields) {
                     if (!this.applicationForm.contains(field.key)) {
                         const validators = field.required ? [Validators.required] : [];
+
                         if (field.inputType === 'email') {
                             validators.push(Validators.email);
+                            validators.push(Validators.maxLength(254));
                         }
+
+                        if (field.inputType === 'tel') {
+                            validators.push(Validators.minLength(7));
+                            validators.push(Validators.maxLength(15));
+                            validators.push(Validators.pattern(/^\+?[0-9\s\-()]+$/));
+                        }
+
                         this.applicationForm.addControl(
                             field.key,
                             new FormControl('', validators)
