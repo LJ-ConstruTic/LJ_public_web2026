@@ -13,11 +13,12 @@ import { Block } from "../../../core/model/component-dto";
 import { ContactRequest } from "../../../core/model/contact-dto";
 import { CookiePreferencesService } from '../../../core/services/cookie-preferences.service';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
     selector: "contact",
     standalone: true,
-    imports: [CommonModule, InputTextModule, ButtonModule, SafePipe, ReactiveFormsModule, RouterLink],
+    imports: [CommonModule, InputTextModule, ButtonModule, SafePipe, ReactiveFormsModule, TranslateModule, RouterLink],
     providers: [ContactStore],
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './contact.component.html',

@@ -14,5 +14,15 @@
   },
   "default": {
     "productNotAvailable": "Produto no disponibel"
+  },
+  "contact": {
+    "map-advice": "Para ver o mapa externo, permita o seu carregamento nas preferências de cookies.",
+    "map-button": "Preferências de cookies",
+    "required": "é obrigatório",
+    "invalid": "invalido",
+    "politica-1":"Consulte a",
+    "politica-2":"Política de Privacidade",
+    "politica-3":"antes de enviar os seus dados",
+    "success":"Mensagem enviado con sucesso!"
   }
 }
