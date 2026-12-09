@@ -19,14 +19,19 @@
             <div class="join-grid">
                 @for (card of item.cards; track card.id) {
                     <article class="join-card">
-                        <p class="join-area">{{ card.category }}</p>
-                        <h3>{{ card.job }}</h3>
-                        @for (detail of card.details; track detail.id) {
-                          <p>{{ detail.content }}</p>
+                        <p class="join-area">{{ card.content }}</p>
+
+                        @for (child of card.children; track child.id) {
+                            <h3>{{ child.content }}</h3>
+
+                            @for (detail of child.children; track detail.id) {
+                                <p>{{ detail.content }}</p>
+                            }
+
+                            <button type="button" class="btn-blue" [attr.aria-label]="buttonText() + ' ' + child.content" (click)="openApplicationForm(child.content ?? '')">
+                                {{ buttonText() }}
+                            </button>
                         }
-                        <button type="button" class="btn-blue" [attr.aria-label]="buttonText() + ' ' + card.job" (click)="openApplicationForm(card.job)">
-                            {{ buttonText() }}
-                        </button>
                     </article>
                 }
             </div>

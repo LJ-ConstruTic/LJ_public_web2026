@@ -1,0 +1,65 @@
+<section class="projects" aria-labelledby="projects-title">
+
+    <!-- PROYECTOS EN CURSO -->
+    @for (item of projectsFlow(); track $index) {
+        @if (item.type === 'text') {
+            @switch (item.block.htmlTag) {
+                @case ('h2') {
+                    <h2 id="projects-title">{{ item.block.content }}</h2>
+                }
+                @case ('p') { <p class="projects-intro">{{ item.block.content }}</p> }
+                @case ('h3') { <h3>{{ item.block.content }}</h3> }
+            }
+        }
+
+        @if (item.type === 'grid') {
+            <div class="projects-grid">
+                @for (card of item.cards; track card.id) {
+                    <article class="projects-card">
+                        <h3>{{ card.content }}</h3>
+
+                        @for (child of card.children; track child.id) {
+                            <div [innerHTML]="parseInlineMarkdown(child.content ?? '')"></div>
+                        }
+                    </article>
+                }
+            </div>
+        }
+    }
+
+    <!-- TRABAJO FINALIZADO -->
+    @for (item of workFinishedFlow(); track $index) {
+        @if (item.type === 'text') {
+            @switch (item.block.htmlTag) {
+                @case ('h2') {
+                    <h2>{{ item.block.content }}</h2>
+                }
+                @case ('p') { <p class="projects-intro">{{ item.block.content }}</p> }
+                @case ('h3') { <h3>{{ item.block.content }}</h3> }
+            }
+        }
+
+        @if (item.type === 'grid') {
+            <div class="projects-grid">
+                @for (card of item.cards; track card.id) {
+                    <article class="projects-card projects-card--image">
+
+                        @if (card.media.length > 0) {
+                            <img [src]="card.media[0].url"
+                                 [alt]="card.altText ?? card.content ?? ''" />
+                        }
+
+                        @for (child of card.children; track child.id) {
+                            <h4>{{ child.content }}</h4>
+
+                            @for (subchild of child.children; track subchild.id) {
+                                <p>{{ subchild.content }}</p>
+                            }
+                        }
+                    </article>
+                }
+            </div>
+        }
+    }
+
+</section>

@@ -6,6 +6,7 @@ import { StrategyComponent } from "../../components/body/strategy/strategy.compo
 import { ProductsComponent } from "../../components/body/products/products.component";
 import { ServicesComponent } from "../../components/body/services/services.component";
 import { PresentationComponent } from "../../components/body/presentation/presentation.component";
+import { ProjectsComponent } from "../../components/body/projects/projects.component";
 
 export const HOME_SECTION_DICTIONARY: Record<string, Type<any>> = {
   'carousel':      PresentationComponent,
@@ -14,7 +15,9 @@ export const HOME_SECTION_DICTIONARY: Record<string, Type<any>> = {
   'our-services':  ServicesComponent,
   'strategy':      StrategyComponent,
   'goals':         GoalsComponent,
-  'contact':       ContactComponent
+  'contact':       ContactComponent,
+  'projects': ProjectsComponent,
+  'work-finished': ProjectsComponent
 };
 
 export const MENU_SCROLL_TARGET: Record<string, string> = {

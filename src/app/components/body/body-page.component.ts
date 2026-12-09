@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, effect, inject, OnInit, Type, untracked } from "@angular/core";
+import { ChangeDetectionStrategy, Component, effect, inject, untracked } from "@angular/core";
 import { ComponentAppStore } from "../../store/component/component.store";
 import { CommonModule } from "@angular/common";
-import { PresentationComponent } from "./presentation/presentation.component";
 import { LanguageStore } from "../../store/language/language.store";
 import { HomeComponent } from "./home/home.component";
 
@@ -26,10 +25,12 @@ export class BodyPageComponent {
       const langCode = this.languageStore.$selectedCodeLang();
       if (!langCode) return;
 
-      untracked(() => {
+      untracked(() => { // pages you can found on home page
         this.componentStore.loadPageBySlug({ slug: 'page-home', lang: langCode });
         this.componentStore.loadPageBySlug({ slug: 'page-contact', lang: langCode });
         this.componentStore.loadPageBySlug({ slug: 'carousel', lang: langCode });
+        this.componentStore.loadPageBySlug({ slug: 'projects', lang: langCode });
+        this.componentStore.loadPageBySlug({ slug: 'work-finished', lang: langCode });
       });
     });
   }

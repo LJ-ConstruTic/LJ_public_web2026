@@ -32,6 +32,13 @@
 
 .join-card {
   padding: clamp(0.5rem, 2vw, 0.75rem) clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.75rem);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+
+  &:hover, &:focus-visible {
+    border-color: var(--azul);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
 }
 
 .join-card,

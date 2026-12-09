@@ -37,6 +37,13 @@
   justify-content: flex-start;
   gap: 0.5rem;
   box-sizing: border-box;
+
+  transition: transform 220ms ease, box-shadow 220ms ease;
+
+  &:hover, &:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
 }
 
 .goals-card--dark-text {

@@ -7,7 +7,7 @@ import { HOME_SECTION_DICTIONARY } from '../../../core/dictionary/component-dict
 import { PresentationSlide } from '../../../core/model/slide-dto';
 
 @Component({
-    selector: 'app-home',
+    selector: 'home',
     standalone: true,
     imports: [CommonModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
