@@ -7,11 +7,12 @@ import { FooterComponent } from './components/footer/footer.component';
 import { ComponentAppStore } from './store/component/component.store';
 import { RouterLink } from '@angular/router';
 import { CookiePreferencesService } from './core/services/cookie-preferences.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, HeaderComponent, FooterComponent, CommonModule],
+  imports: [RouterOutlet, RouterLink, HeaderComponent, FooterComponent, TranslateModule, CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   providers: [],

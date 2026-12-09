@@ -24,5 +24,12 @@
     "politica-2": "Política de Privacidad",
     "politica-3": "antes de enviar sus datos",
     "success": "¡Mensaje enviado con éxito!"
+  },
+  "cookies": {
+    "preferences": "Preferencias de cookies",
+    "map": "El mapa lo proporciona un servicio externo que puede utilizar cookies. Puede permitir o rechazar su carga y cambiar su elección en el pie de página.",
+    "cookies-policies": "Política de cookies",
+    "reject": "Rechazar opcionales",
+    "accept": "Aceptar opcionales"
   }
 }
