@@ -1,26 +1,38 @@
-<p-menubar #menubar [model]="$menuItems()" breakpoint="1180px" aria-label="Menu">
+<p-menubar #menubar [model]="$menuItems()" breakpoint="1180px" aria-label="Navegação principal">
+  <ng-template #start>
+    @if (logoBlockFromMenu(); as logo) {
+      <a routerLink="/" class="logo-link" aria-label="LJConstruTic — início">
+        <img
+          [src]="logo"
+          class="logo"
+          alt="LJConstruTic"
+          width="993"
+          height="286"
+        />
+      </a>
+    }
+  </ng-template>
 
-    <ng-template #start>
-        @if (logoBlockFromMenu(); as logo) {
-        <a routerLink="/" class="logo-link" aria-label="Go to home">
-            <!-- <img [src]="logo.media[0]?.url || 'img/logo_light.svg'" [alt]="logo.altText ?? ''" class="logo" /> -->
-            <img [src]="'/img/logo_v3.svg'" class="logo" />
-        </a>
-        }
-    </ng-template>
-
-    <ng-template #end>
-
-        <div class="actions-menu">
-            <div>
-                <p-select [options]="langOptions()" [ngModel]="selectedCode()" optionLabel="nativeName"
-                    optionValue="code" ariaLabel="Language" class="w-full md:w-56"
-                    (ngModelChange)="onLangChange($event)" />
-            </div>
-            <div>
-                <p-button type="button" [text]="true" [rounded]="true" ariaLabel="Toggle theme" class="theme-mode"
-                    [icon]="(isDark$ | async) ? 'pi pi-moon' : 'pi pi-sun'" (onClick)="toggleTheme()" />
-            </div>
-        </div>
-    </ng-template>
+  <ng-template #end>
+    <div class="actions-menu">
+      <p-select
+        [options]="langOptions()"
+        [ngModel]="selectedCode()"
+        optionLabel="nativeName"
+        optionValue="code"
+        ariaLabel="Idioma"
+        class="language-select"
+        (ngModelChange)="onLangChange($event)"
+      />
+      <p-button
+        type="button"
+        [text]="true"
+        [rounded]="true"
+        ariaLabel="Alterar tema"
+        class="theme-mode"
+        [icon]="(isDark$ | async) ? 'pi pi-sun' : 'pi pi-moon'"
+        (onClick)="toggleTheme()"
+      />
+    </div>
+  </ng-template>
 </p-menubar>

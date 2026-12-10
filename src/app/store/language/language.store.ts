@@ -3,7 +3,7 @@ import { initialLanguageState, LanguageState, LOCALSTORAGE_KEY } from "./languag
 import { ComponentStore } from "@ngrx/component-store";
 import { catchError, EMPTY, switchMap, tap } from "rxjs";
 import { TranslateService } from "@ngx-translate/core";
-import { getBrowserLang } from "../../../assets/i18n/lang";
+import { getBrowserLang, toDocumentLang } from "../../../assets/i18n/lang";
 import { ComponentService } from "../../core/services/component.service";
 import { LanguageItem } from "../../core/model/language-dto";
 
@@ -89,7 +89,7 @@ export class LanguageStore extends ComponentStore<LanguageState> {
         if (byBrowser) return byBrowser.code;
 
         // 3 — default inglés si no existen idiomas coincidentes
-        return langs.find(i => i.code === 'en')?.code ?? langs[0].code;
+        return langs.find(i => i.code === 'pt')?.code ?? langs[0].code;
     }
 
     private syncSelectedLanguage(): void { // reacciona cada vez que el idioma seleccionado cambia.
@@ -101,6 +101,9 @@ export class LanguageStore extends ComponentStore<LanguageState> {
                 this.translate.use(selected.code);
                 if (typeof window !== 'undefined') {
                     localStorage.setItem(LOCALSTORAGE_KEY, selected.code);
+                }
+                if (typeof document !== 'undefined') {
+                    document.documentElement.lang = toDocumentLang(selected.code);
                 }
             });
         });

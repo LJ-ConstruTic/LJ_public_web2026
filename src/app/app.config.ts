@@ -68,7 +68,7 @@ export const appConfig: ApplicationConfig = {
     },
     importProvidersFrom(
       TranslateModule.forRoot({
-        fallbackLang: 'en',
+        fallbackLang: 'pt',
         loader: {
           provide: TranslateLoader,
           useClass: BackendTranslateLoader,

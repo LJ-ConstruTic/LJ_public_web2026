@@ -1,14 +1,29 @@
 <div class="about">
-  <div class="image-container">
+  <div class="about-media">
     @if (aboutImageUrl()) {
-      <img class="image-style" [src]="aboutImageUrl()" [alt]="block().content ?? ''" />
+      <img
+        class="about-image"
+        [src]="aboutImageUrl()"
+        [alt]="block().altText ?? block().content ?? ''"
+        loading="lazy"
+        decoding="async"
+      />
+    } @else {
+      <div class="about-placeholder" aria-hidden="true">
+        <i class="pi pi-building"></i>
+      </div>
     }
+    <span class="about-media-accent" aria-hidden="true"></span>
   </div>
 
   <div class="about-content">
-    <p [innerHTML]="block().content | bold"></p>
-    <button class="btn-byn" (click)="goToAboutDetail()">
-      {{ buttonMoreText() }}
-    </button>
+    <span class="about-rule" aria-hidden="true"></span>
+    <p class="about-copy" [innerHTML]="block().content | bold"></p>
+    @if (buttonMoreText()) {
+      <button class="btn-byn" type="button" (click)="goToAboutDetail()">
+        {{ buttonMoreText() }}
+        <i class="pi pi-arrow-right" aria-hidden="true"></i>
+      </button>
+    }
   </div>
 </div>

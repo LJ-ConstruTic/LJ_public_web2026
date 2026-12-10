@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
 import { Block } from "../../../core/model/component-dto";
 import { Router } from "@angular/router";
 import { ComponentAppStore } from "../../../store/component/component.store";

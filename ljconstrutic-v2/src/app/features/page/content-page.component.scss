@@ -1,0 +1,5 @@
+.page-hero { position: relative; padding: 10rem 0 5rem; overflow: hidden; background: var(--color-navy); color: #fff; }
+.page-hero::after { content:'';position:absolute;width:24rem;height:24rem;right:-6rem;bottom:-14rem;border:1px solid rgba(85,197,191,.22);border-radius:50%;box-shadow:0 0 0 4rem rgba(85,197,191,.025),0 0 0 8rem rgba(85,197,191,.018); }
+.page-hero p { color: #9de0dc; font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.page-hero h1 { max-width: 16ch; margin: .5rem 0; font-size: clamp(2.6rem, 6.4vw, 5.35rem); font-weight: 650; line-height: 1.03; letter-spacing: -.045em; }
+.page-hero span { display:block;max-width:48rem;color:rgba(255,255,255,.7);font-size:1.1rem }

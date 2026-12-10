@@ -1,0 +1,8 @@
+<section class="wrap pagehead"><a class="textlink" routerLink="/">{{i.t('home')}} /</a><p class="eyebrow">{{i.t(id)}}</p><h1>{{i.t(id+'.title')}}</h1><p class="lead">{{i.t(id+'.intro')}}</p></section>
+@if(!['404','privacidade','contactos','carreiras','noticias'].includes(id)){<section class="wrap"><img class="pagevisual" [src]="'images/'+image+'.svg'" alt=""/></section>}
+<section class="wrap section"><div class="two">@for(item of items;track $index){<article class="tile"><p class="eyebrow">{{('0'+($index+1)).slice(-2)}}</p><h3>{{item}}</h3></article>}</div>
+@if(id==='produtos'){<a class="btn" routerLink="/ocubo6d">oCuBo6D ↗</a>}
+@if(id==='ocubo6d'||id==='simuladores'){<a class="btn" routerLink="/simuladores/ocubo6d">{{i.t('configure')}} ↗</a>}
+@if(id==='servicos'){<div class="actions"><a class="btn outline" routerLink="/construcao">{{i.t('construcao')}}</a><a class="btn outline" routerLink="/tecnologia">{{i.t('tecnologia')}}</a></div>}
+@if(id==='404'){<a class="btn" routerLink="/">{{i.t('home')}}</a>}@else{<div class="cta"><h2>{{i.t('cta')}}</h2><a class="btn" routerLink="/orcamento">{{i.t('orcamento')}}</a></div>}
+</section>

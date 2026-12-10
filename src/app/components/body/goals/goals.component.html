@@ -1,20 +1,19 @@
 <div class="goals">
+  <header class="goals-heading">
     <h2 class="goals-title">{{ goalsTitle() }}</h2>
     <p class="goals-intro-text">{{ goalsIntro() }}</p>
+  </header>
 
-    <div class="goals-grid">
-        @for (step of goalsSteps(); track step.number; let i = $index, count = $count) {
-            @let turquoiseShare = count > 1 ? 100 * i / (count - 1) : 0;
-            <div class="goals-card"
-                 [style.--turquoise-share.%]="turquoiseShare"
-                 [class.goals-card--dark-text]="turquoiseShare >= 66">
-                <span class="goals-num">{{ step.number }}. {{ step.title }}</span>
-                <p class="goals-desc">{{ step.description }}</p>
-                <i class="goals-icon pi" [ngClass]="icons[i]"></i>
-                @if (!$last) {
-                    <div class="goals-triangle"></div>
-                }
-            </div>
-        }
-    </div>
+  <ol class="goals-grid">
+    @for (step of goalsSteps(); track step.number; let i = $index) {
+      <li class="goals-card">
+        <div class="goals-card-top">
+          <span class="goals-num">{{ step.number.toString().padStart(2, '0') }}</span>
+          <i class="goals-icon pi" [ngClass]="icons[i]" aria-hidden="true"></i>
+        </div>
+        <h3 class="goals-step-title">{{ step.title }}</h3>
+        <p class="goals-desc">{{ step.description }}</p>
+      </li>
+    }
+  </ol>
 </div>

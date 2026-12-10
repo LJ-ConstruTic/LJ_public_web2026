@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div><img src="img/logo_v3.svg" alt="LJConstruTic" width="230" height="62" /><p>{{ summary() }}</p></div>
+    <div class="footer-cta"><p>LJConstruTic</p><a href="#contact">{{ links()[0]?.label || 'Contacto' }}</a></div>
+  </div>
+  <div class="shell footer-bottom">
+    <p>© {{ year }} LJConstruTic. {{ ui.text('footer.rights') }}</p>
+    <nav aria-label="Legal"><a routerLink="/privacy">Privacidade</a><a routerLink="/cookies">Cookies</a><a routerLink="/term-condition">Condições</a></nav>
+    @if (isPreview) { <span>{{ ui.text('footer.preview') }}</span> }
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+<main class="not-found" aria-labelledby="not-found-title">
+  <div class="not-found__graphic" aria-hidden="true">
+    <span>404</span>
+  </div>
+  <div class="not-found__content">
+    <p class="not-found__eyebrow">{{ 'error.notFoundCode' | translate }}</p>
+    <h1 id="not-found-title">{{ 'error.notFoundTitle' | translate }}</h1>
+    <p>{{ 'error.notFoundDescription' | translate }}</p>
+    <a class="btn-byn" routerLink="/">
+      {{ 'buttons.backHome' | translate }}
+      <i class="pi pi-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</main>

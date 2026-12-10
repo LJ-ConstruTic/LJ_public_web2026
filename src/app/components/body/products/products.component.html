@@ -1,24 +1,80 @@
 <div class="products">
+  <div class="products-heading">
     <h2 class="products-title">{{ productsTitle() }}</h2>
-
     @if (productTextBlocks().length > 0) {
-        <p class="products-subtitle">{{ productTextBlocks()[0].content }}</p>
+      <p class="products-subtitle">{{ productTextBlocks()[0].content }}</p>
     }
+  </div>
 
-    <div class="products-grid">
-        @for (product of productCards(); track product.id) {
-            <button type="button" class="products-card" (click)="navigateToProduct(product)">
-                @if (product.media.length > 0) {
-                    <span class="products-card-img">
-                        <img [src]="product.media[0].url" alt="" />
-                    </span>
-                }
-                <span class="products-card-title">{{ product.content }}</span>
-            </button>
+  @if (featuredProduct(); as featured) {
+    <article class="featured-product" aria-labelledby="featured-product-title">
+      <div class="featured-product__copy">
+        <p class="featured-product__eyebrow">{{ 'product.featuredTitle' | translate }}</p>
+        <div class="featured-product__meta">
+          <span>CRM / ERP</span>
+          <span class="featured-product__status">
+            <i class="pi pi-clock" aria-hidden="true"></i>
+            {{ 'product.inDevelopment' | translate }}
+          </span>
+        </div>
+        <h3 id="featured-product-title">{{ featured.content }}</h3>
+        <p class="featured-product__description">
+          {{ featuredProductDescription() || ('product.ocuboSummary' | translate) }}
+        </p>
+        @if (hasProductDestination(featured)) {
+          <button type="button" class="featured-product__cta" (click)="navigateToProduct(featured)">
+            {{ 'product.discover' | translate }}
+            <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+          </button>
         }
-    </div>
+      </div>
 
-    @if (productTextBlocks().length > 1) {
-        <p class="products-subtitle">{{ productTextBlocks()[1].content }}</p>
-    }
+      <div class="featured-product__visual" aria-hidden="true">
+        @if (featured.media.length > 0) {
+          <img
+            [src]="featured.media[0].url"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        } @else {
+          <span class="featured-product__monogram">oCuBo<span>6D</span></span>
+        }
+      </div>
+    </article>
+  }
+
+  @if (regularProductCards().length > 0) {
+    <div class="products-grid">
+      @for (product of regularProductCards(); track product.id) {
+        <button
+          type="button"
+          class="products-card"
+          [attr.aria-label]="product.content"
+          (click)="navigateToProduct(product)"
+        >
+        <span class="products-card-visual" aria-hidden="true">
+          @if (product.media.length > 0) {
+            <img
+              [src]="product.media[0].url"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          } @else {
+            <i class="pi pi-box"></i>
+          }
+        </span>
+        <span class="products-card-content">
+          <span class="products-card-label">{{ product.content }}</span>
+          <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </span>
+        </button>
+      }
+    </div>
+  }
+
+  @if (productTextBlocks().length > 1) {
+    <p class="products-note">{{ productTextBlocks()[1].content }}</p>
+  }
 </div>

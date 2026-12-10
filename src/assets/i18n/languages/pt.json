@@ -6,13 +6,25 @@
   "nav": {
     "about": "Quem somos",
     "services": "Serviços",
-    "products": "Productos",
-    "contact": "Contato"
+    "products": "Produtos",
+    "contact": "Contacto"
   },
   "buttons": {
-    "show": "Ver mais"
+    "show": "Ver mais",
+    "backHome": "Voltar ao início"
   },
   "default": {
-    "productNotAvailable": "Produto no disponibel"
+    "productNotAvailable": "Produto não disponível"
+  },
+  "product": {
+    "featuredTitle": "O nosso produto em destaque",
+    "inDevelopment": "Em desenvolvimento",
+    "ocuboSummary": "oCuBo6D é uma solução CRM/ERP atualmente em desenvolvimento.",
+    "discover": "Conhecer o produto"
+  },
+  "error": {
+    "notFoundCode": "Erro 404",
+    "notFoundTitle": "Esta página não foi encontrada",
+    "notFoundDescription": "O endereço pode ter mudado ou já não estar disponível. Volte ao início para continuar."
   }
 }

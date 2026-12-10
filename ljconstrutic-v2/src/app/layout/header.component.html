@@ -1,0 +1,31 @@
+<header class="site-header" [class.site-header--scrolled]="scrolled()">
+  <div class="scroll-progress" [style.width.%]="progress()"></div>
+  <div class="shell header-inner">
+    <a class="brand" routerLink="/" [attr.aria-label]="ui.text('nav.home')" (click)="open.set(false)">
+      <img src="img/logo_v3.svg" alt="LJConstruTic" width="230" height="62" />
+    </a>
+
+    <button class="menu-toggle" type="button" [attr.aria-label]="open() ? ui.text('nav.close') : ui.text('nav.open')" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" [class.main-nav--open]="open()" [attr.aria-label]="ui.text('nav.label')">
+      <div class="nav-links">
+        @for (item of menuItems(); track item.id) {
+          <a [href]="item.url" (click)="open.set(false)">{{ item.label }}</a>
+        }
+      </div>
+      <div class="nav-actions">
+        <label class="language-select">
+          <span class="sr-only">{{ ui.text('language.label') }}</span>
+          <select [value]="cms.language.current()" (change)="onLanguageChange($event)" [attr.aria-label]="ui.text('language.label')">
+            @for (language of cms.language.items(); track language.code) { <option [value]="language.code">{{ language.nativeName }}</option> }
+          </select>
+        </label>
+        <button class="theme-toggle" type="button" [attr.aria-label]="ui.text('theme.toggle')" (click)="theme.toggle()">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

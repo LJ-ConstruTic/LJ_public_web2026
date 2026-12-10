@@ -1,6 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { Component, computed, effect, inject, ViewEncapsulation } from "@angular/core";
-import { Router, RouterLink } from "@angular/router";
+import { Router } from "@angular/router";
 import { ComponentAppStore } from "../../store/component/component.store";
 import { Block } from "../../core/model/component-dto";
 import { LanguageStore } from "../../store/language/language.store";
@@ -10,7 +10,7 @@ import { CookiePreferencesService } from '../../core/services/cookie-preferences
     selector: 'footer',
     templateUrl: './footer.component.html',
     standalone: true,
-    imports: [CommonModule, RouterLink],
+    imports: [CommonModule],
     providers: [],
     encapsulation: ViewEncapsulation.None,
 })

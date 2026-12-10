@@ -1,19 +1,35 @@
 <div class="services">
+  <header class="section-heading">
+    <span class="section-heading__line" aria-hidden="true"></span>
     <h2 class="services-title">{{ servicesTitle() }}</h2>
+  </header>
 
-    <div class="services-grid">
-        @for (item of serviceCardsWithDescription(); track item.card.id) {
-            <button type="button" class="services-card" (click)="navigateToService(item.card)">
-                <span class="services-card-img">
-                    @if (item.card.media.length > 0) {
-                        <img [src]="item.card.media[0].url" alt="" />
-                    }
-                </span>
-                <span class="services-card-content">
-                    <span class="services-card-title">{{ item.card.content }}</span>
-                    <span class="services-card-desc">{{ item.description }}</span>
-                </span>
-            </button>
-        }
-    </div>
+  <div class="services-grid">
+    @for (item of serviceCardsWithDescription(); track item.card.id) {
+      <button
+        type="button"
+        class="services-card"
+        [attr.aria-label]="item.card.content"
+        (click)="navigateToService(item.card)"
+      >
+        <span class="services-card-img" aria-hidden="true">
+          @if (item.card.media.length > 0) {
+            <img
+              [src]="item.card.media[0].url"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          } @else {
+            <i class="pi pi-building"></i>
+          }
+        </span>
+        <span class="services-card-content">
+          <span class="services-card-title">{{ item.card.content }}</span>
+          <span class="services-card-desc">{{ item.description }}</span>
+        </span>
+        <i class="services-card-arrow pi pi-arrow-up-right" aria-hidden="true"></i>
+      </button>
+    }
+  </div>
 </div>

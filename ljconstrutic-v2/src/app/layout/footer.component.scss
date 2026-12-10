@@ -1,0 +1,8 @@
+.site-footer { padding: 5rem 0 1.5rem; background: #0a1626; color: #fff; }
+.footer-grid { display: grid; grid-template-columns: 1fr auto; gap: 3rem; padding-bottom: 4rem; }
+.footer-grid img { width: 12rem; height: auto; filter: brightness(0) invert(1); }
+.footer-grid p { max-width: 36rem; color: rgba(255,255,255,.62); }
+.footer-cta { text-align: right; }.footer-cta p{margin:0 0 .4rem;color:#9de0dc;font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.footer-cta a{color:#fff;font-size:clamp(1.8rem,4vw,3.5rem);font-weight:650;letter-spacing:-.04em;text-underline-offset:.4rem}
+.footer-bottom { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.13); color: rgba(255,255,255,.55); font-size: .78rem; }
+.footer-bottom p { margin: 0; }.footer-bottom nav{display:flex;gap:1rem;margin-left:auto}.footer-bottom a{color:inherit}.footer-bottom span{padding:.35rem .65rem;border:1px solid rgba(255,255,255,.18);border-radius:999px}
+@media (max-width: 680px){.footer-grid{grid-template-columns:1fr}.footer-cta{text-align:left}.footer-bottom nav{order:3;width:100%;margin-left:0}}

@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, ViewChild } from "@angular/core";
+import { Component, computed, inject, ViewChild } from "@angular/core";
 import { ButtonModule } from 'primeng/button';
 import { TranslateModule } from "@ngx-translate/core";
 import { SelectModule } from 'primeng/select';
@@ -24,7 +24,7 @@ import { MENU_SCROLL_TARGET } from "../../core/dictionary/component-dictionary";
 })
 
 export class HeaderComponent {
-    @ViewChild('menubar') menubar: any;
+    @ViewChild('menubar') menubar?: { hide?: () => void };
 
     readonly componentStore = inject(ComponentAppStore);
     private readonly languageStore = inject(LanguageStore);
@@ -37,14 +37,7 @@ export class HeaderComponent {
 
     readonly menuPageSections = this.componentStore.getSectionsBySlug('page-menu');
 
-    readonly logoBlockFromMenu = computed(() => {
-        const sections = this.menuPageSections();
-        if (sections.length === 0) return null;
-
-        const blocks = sections[0].blocks;
-        const logo = '/img/logo_v3.svg'; //blocks.find(block => block.type === 'image');
-        return logo ?? null;
-    });
+    readonly logoBlockFromMenu = computed(() => '/img/logo_v3.svg');
 
     readonly $menuItems = computed(() => {
         const sections = this.menuPageSections();

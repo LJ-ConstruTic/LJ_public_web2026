@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Bem-vindo",
-    "subtitle": "Construímos melhor"
+    "title": "Welcome",
+    "subtitle": "We build better"
   },
   "nav": {
     "about": "About us",
@@ -10,9 +10,21 @@
     "contact": "Contact"
   },
   "buttons": {
-    "show": "Ver mais"
+    "show": "Learn more",
+    "backHome": "Back to home"
   },
   "default": {
     "productNotAvailable": "Product not available"
+  },
+  "product": {
+    "featuredTitle": "Our featured product",
+    "inDevelopment": "In development",
+    "ocuboSummary": "oCuBo6D is a CRM/ERP solution currently in development.",
+    "discover": "Discover the product"
+  },
+  "error": {
+    "notFoundCode": "Error 404",
+    "notFoundTitle": "We could not find this page",
+    "notFoundDescription": "The address may have changed or may no longer be available. Return home to continue."
   }
 }

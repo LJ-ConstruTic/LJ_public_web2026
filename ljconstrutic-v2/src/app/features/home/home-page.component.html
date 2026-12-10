@@ -1,0 +1,12 @@
+@if (hero(); as heroBlock) { <app-cms-section [block]="heroBlock" /> }
+
+<div id="content-start" tabindex="-1"></div>
+
+@if (state().status === 'loading' && !page()) {
+  <div class="shell loading-state" role="status"><span class="loader"></span><p>{{ ui.text('content.loading') }}</p></div>
+} @else if (state().status === 'error' && !page()) {
+  <div class="shell error-state" role="alert"><h1>{{ ui.text('content.error') }}</h1><button class="button button--primary" type="button" (click)="cms.refresh('page-home')">{{ ui.text('content.retry') }}</button></div>
+} @else {
+  @if (page()?.fallbackLanguage) { <p class="fallback-notice" role="status">{{ ui.text('content.fallback') }}</p> }
+  @for (block of sections(); track block.id) { <app-cms-section [block]="block" /> }
+}

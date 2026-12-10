@@ -1,0 +1,18 @@
+:host { display: block; }
+.contact-form { display: grid; gap: 1.1rem; }
+.field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+label { display: grid; gap: 0.45rem; color: var(--color-text); font-weight: 620; }
+input, textarea {
+  width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem; background: var(--color-surface); color: var(--color-text);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+input:focus, textarea:focus { border-color: var(--color-accent-strong); box-shadow: 0 0 0 4px var(--color-focus-ring); outline: 0; }
+textarea { resize: vertical; min-height: 8rem; }
+.website-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-footer { display: flex; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.form-status { flex: 1; min-width: min(100%, 16rem); }
+.form-status p { margin: 0.65rem 0 0; }
+.field-error { color: var(--color-error); font-size: 0.875rem; }
+.success { color: var(--color-success); }
+@media (max-width: 640px) { .field-grid { grid-template-columns: 1fr; } }

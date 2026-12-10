@@ -1,4 +1,4 @@
-<section class="slider-wrapper">
+<section class="slider-wrapper" aria-label="LJConstruTic">
   @if (carouselSlides().length > 0) {
     <p-carousel
       [value]="carouselSlides()"
@@ -7,20 +7,27 @@
       [circular]="carouselSlides().length > 1"
       [autoplayInterval]="autoplayInterval()"
       [showNavigators]="false"
-      [showIndicators]="true"
-      styleClass="presentation-carousel">
-
+      [showIndicators]="carouselSlides().length > 1"
+      styleClass="presentation-carousel"
+    >
       <ng-template #item let-slide>
         <div class="slide" [attr.lang]="slide.language ?? null">
           @if (slide.imageUrl) {
-            <img [src]="slide.imageUrl" [alt]="slide.imageAlt" class="slide-img" />
+            <img
+              [src]="slide.imageUrl"
+              [alt]="slide.imageAlt"
+              [attr.width]="slide.imageWidth"
+              [attr.height]="slide.imageHeight"
+              class="slide-img"
+              decoding="async"
+            />
           }
           <div class="slide-overlay">
-            <p class="slide-title">{{ slide.content }}</p>
+            <p class="slide-kicker" aria-hidden="true">LJConstruTic</p>
+            <p class="slide-title" [attr.title]="slide.content">{{ slide.content }}</p>
           </div>
         </div>
       </ng-template>
-
     </p-carousel>
   }
 </section>

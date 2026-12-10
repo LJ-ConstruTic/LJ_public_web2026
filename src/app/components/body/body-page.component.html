@@ -1,6 +1,9 @@
 
 @if ($loading()) {
-    <div class="loading-spinner">Cargando....</div>
+    <div class="loading-state" role="status" aria-live="polite">
+        <span class="loading-state__mark" aria-hidden="true"></span>
+        <span>A carregar conteúdo…</span>
+    </div>
 }
 
 <app-home />

@@ -6,3 +6,28 @@
 // :host ::ng-deep .section--gray {
 //     background-color: var(--section-even) !important;
 // }
+
+.loading-state {
+  display: flex;
+  min-height: 34rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  color: var(--color-slate-500);
+  font-size: 0.9rem;
+}
+
+.loading-state__mark {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--surface-border);
+  border-top-color: var(--color-accent-500);
+  border-radius: 50%;
+  animation: loading-spin 700ms linear infinite;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

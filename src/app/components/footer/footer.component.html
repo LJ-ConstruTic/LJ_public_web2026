@@ -2,18 +2,16 @@
   <div class="footer-main">
 
     <div class="footer-brand">
+      <img class="footer-logo" src="/img/logo_v3.svg" alt="LJConstruTic" width="993" height="286" />
       @if (logoSection(); as logo) {
-      @if (logo.logoUrl) {
-      <!-- <img class="footer-logo" [src]="logo.logoUrl" alt="LJConstruTic" /> -->
-      <img class="footer-logo" [src]="'/img/logo_v3.svg'" alt="LJConstruTic" />
-      }
       <p class="footer-company">{{ logo.companyName }}</p>
       }
     </div>
 
     <div class="footer-social">
       @for (social of socialLinks(); track social.url) {
-      <a [href]="social.url" target="_blank" rel="noopener" class="footer-social-link">
+      <a [href]="social.url" target="_blank" rel="noopener" class="footer-social-link"
+        [attr.aria-label]="social.name">
         @if (social.iconUrl) {
         <img [src]="social.iconUrl" [alt]="social.name" />
         }

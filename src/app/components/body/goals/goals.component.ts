@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, untracked, ViewEncapsulation } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, untracked } from "@angular/core";
 import { LanguageStore } from "../../../store/language/language.store";
 import { ComponentAppStore } from "../../../store/component/component.store";
 import { Block } from "../../../core/model/component-dto";
@@ -10,7 +10,6 @@ import { Block } from "../../../core/model/component-dto";
     imports: [CommonModule],
     providers: [],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
     templateUrl: './goals.component.html',
     styleUrl: './goals.component.scss'
 })

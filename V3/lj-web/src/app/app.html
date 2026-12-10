@@ -1,0 +1,111 @@
+<div class="site" [class.dark]="dark">
+<header>
+<a class="brand" href="#home">LJConstru<span>Tic</span>
+<small>CONSTRUÇÃO E TECNOLOGIA</small>
+</a>
+<nav>
+<a href="#services">{{t('services')}}</a>
+<a href="#product">oCuBo6D</a>
+<a href="#simulator">{{t('simulator')}}</a>
+<a href="#contact">{{t('contact')}}</a>
+</nav>
+<div class="tools">
+<select aria-label="Language" [ngModel]="language()" (ngModelChange)="load($event)">
+<option value="pt-AO">PT</option>
+<option value="es">ES</option>
+<option value="en">EN</option>
+<option value="umb">UMB</option>
+</select>
+<button (click)="dark=!dark" aria-label="Toggle theme">◐</button>
+</div>
+</header>
+<main id="home">
+<section class="hero wrap">
+<div>
+<p class="eyebrow">LOBITO / BENGUELA / ANGOLA</p>
+<h1>{{t('headline')}}</h1>
+<p class="lead">{{t('intro')}}</p>
+<a class="button" href="#services">{{t('services')}} ↗</a> <a class="outline" href="#product">oCuBo6D ↗</a>
+</div>
+<img src="images/architecture.svg" alt="" width="720" height="500">
+</section>
+<section class="wrap section" id="services">
+<p class="eyebrow">01 / {{t('services')}}</p>
+<h2>{{t('areas')}}</h2>
+<div class="two">
+<article>
+<img src="images/construction.svg" alt="" width="720" height="400">
+<h3>{{t('construction')}}</h3>
+<p>{{t('constructionText')}}</p>
+</article>
+<article>
+<img src="images/technology.svg" alt="" width="720" height="400">
+<h3>{{t('technology')}}</h3>
+<p>{{t('technologyText')}}</p>
+</article>
+</div>
+</section>
+<section id="product" class="product section">
+<div class="wrap two">
+<div>
+<p class="eyebrow">02 / {{t('flagship')}}</p>
+<h2 class="product-name">oCuBo<span>6D</span>
+</h2>
+<h3>{{t('productTitle')}}</h3>
+<p>{{t('productText')}}</p>
+<a class="button" href="#simulator">{{t('configure')}} ↗</a>
+</div>
+<div class="dashboard">
+<div class="dashhead">oCuBo6D <small>DEMO</small>
+</div>
+<div class="modules">@for (module of modules; track $index) {<div>
+<span class="module-number">0{{$index+1}}</span>{{t('m'+$index)}}</div>}</div>
+<div class="bars" aria-hidden="true">@for (height of [35,52,43,70,62,85,76,92]; track $index) {<i [style.height.%]="height">
+</i>}</div>
+<small>{{t('concept')}}</small>
+</div>
+</div>
+</section>
+<section class="wrap section" id="simulator">
+<p class="eyebrow">03 / {{t('simulator')}}</p>
+<h2>{{t('configure')}}</h2>
+<p>{{t('simIntro')}}</p>
+<div class="two">
+<div class="form">
+<label>{{t('users')}}<input type="number" min="1" max="1000" [(ngModel)]="users">
+</label>
+<label>{{t('hosting')}}<select [(ngModel)]="hosting">
+<option value="cloud">Cloud SaaS</option>
+<option value="private">{{t('private')}}</option>
+</select>
+</label>
+<fieldset>
+<legend>{{t('choose')}}</legend>@for (module of modules; track $index) {<label class="check">
+<input type="checkbox" [checked]="selected.has($index)" (change)="toggle($index)">{{t('m'+$index)}}</label>}</fieldset>
+</div>
+<aside class="estimate">
+<p class="eyebrow">{{t('estimate')}}</p>
+<strong>{{formatted}}</strong>
+<p>{{t('disclaimer')}}</p>
+<a class="outline" [href]="request">{{t('export')}} ↗</a>
+<hr>
+<p>{{t('future')}}</p>
+</aside>
+</div>
+</section>
+<section id="contact" class="contact">
+<div class="wrap">
+<p class="eyebrow">04 / {{t('contact')}}</p>
+<h2>{{t('contactTitle')}}</h2>
+<p>Lobito, Benguela — Angola</p>
+<a href="#simulator" class="button">{{t('quote')}} ↗</a>
+</div>
+</section>
+</main>
+<footer class="wrap">
+<strong>LJConstruTic</strong>
+<span>© 2026 · Angola</span>
+<a href="#home">↑</a>
+</footer>
+</div>
+

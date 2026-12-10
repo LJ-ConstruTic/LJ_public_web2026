@@ -1,0 +1,9 @@
+<header class="page-hero"><div class="shell"><p>LJConstruTic</p><h1>{{ page()?.title || ui.text('content.loading') }}</h1>@if (page()?.description; as description) { <span>{{ description }}</span> }</div></header>
+<main>
+  @if (state().status === 'error' && !page()) {
+    <div class="shell error-state" role="alert"><p>{{ ui.text('content.error') }}</p><button class="button button--primary" (click)="cms.refresh(slug())">{{ ui.text('content.retry') }}</button></div>
+  } @else {
+    @if (page()?.fallbackLanguage) { <p class="fallback-notice">{{ ui.text('content.fallback') }}</p> }
+    @for (block of blocks(); track block.id) { <app-cms-section [block]="block" /> }
+  }
+</main>
